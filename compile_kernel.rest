@@ -1,15 +1,21 @@
 Compile Kernel Module for Intel Quark X1000 (SoC Galileo Board)
 ===============================================================
 
+Preparation
+-----------
+
+I'm use a Linux Debian distribution on my Intel Galileo Gen2 Board. You can download the Image "here":https://sourceforge.net/projects/galileodebian/ . Before you can cross compile a kernel module you need some preparation. Check you linux distribution with *uname -a* and download the right kernel. First you need to configure and build the kernel on you local PC, see as follow. Read also the explanation from "LinuxPlayer":http://linuxplayer.org/2011/07/build-the-linux-kernel-for-other-host
+
+
 Configuration
--------------
+~~~~~~~~~~~~~
 
 .. code:: bash
 
+  cd <kernel directory you downloaded>
+
   make ARCH=x86 i386_defconf
   make ARCH=x86 nconfig
- 
-
 
 Go to "Processor type and features" then:
 
@@ -23,7 +29,7 @@ Pentium-Classic
 
 
 Compile Kernel
---------------
+~~~~~~~~~~~~~~
 
 .. code:: bash
 
@@ -37,10 +43,38 @@ alias make="make ARCH=x86"
 
 .. code:: bash
 
+  kversion=$(make -s kernelrelease)
+  mkdir $HOME/$kversion
+
   make ARCH=x86 clean
   make ARCH=x86 -j10
   make ARCH=x86  INSTALL_MOD_PATH=$HOME/$kversion modules_install
+  export INSTALL_PATH=$HOME/$kversion
   sh install-kernel-dev.sh
+
+
+Adjust Makefile
+---------------
+instad of the following command:
+
+*/lib/modules/$(shell uname -r)/build*
+
+replace it with something like:
+
+*$HOME/3.8.7/lib/modules/3.8.7/build*
+
+Example:
+
+.. code::
+
+  obj-m += procfs2.o
+
+  all:
+        make ARCH=x86 -C $HOME/3.8.7/lib/modules/3.8.7/build M=$(PWD) modules
+
+  clean:
+        make ARCH=x86 -C $HOME/3.8.7/lib/modules/3.8.7/build M=$(PWD) clean
+
 
 
 Links
