@@ -1,0 +1,52 @@
+Compile Kernel Module for Intel Quark X1000 (SoC Galileo Board)
+===============================================================
+
+Configuration
+-------------
+
+.. code:: bash
+
+  make ARCH=x86 i386_defconf
+  make ARCH=x86 nconfig
+ 
+
+
+Go to "Processor type and features" then:
+
+Symmetric multi-processing support **disable**
+                                                                                            
+Support for extended (non-PC) x86 platforms **enable**               
+
+Go to "Processor family" and choose:
+
+Pentium-Classic
+
+
+Compile Kernel
+--------------
+
+.. code:: bash
+
+  wget http://linuxplayer.googlecode.com/git/scripts/install-kernel-dev.sh
+
+Modify the install-kernel-dev.sh as following and this line at begin:
+
+alias make="make ARCH=x86"
+
+**this is important otherwise the script will delete the whole build directory**
+
+.. code:: bash
+
+  make ARCH=x86 clean
+  make ARCH=x86 -j10
+  make ARCH=x86  INSTALL_MOD_PATH=$HOME/$kversion modules_install
+  sh install-kernel-dev.sh
+
+
+Links
+-----
+http://linuxplayer.org/2011/07/build-the-linux-kernel-for-other-host
+
+https://www.kernel.org/pub/linux/kernel/v3.x/
+
+http://linuxplayer.googlecode.com/git/scripts/install-kernel-dev.sh
