@@ -4,7 +4,8 @@ Compile Kernel Module for Intel Quark X1000 (SoC Galileo Board)
 Preparation
 -----------
 
-I'm use a Linux Debian distribution on my Intel Galileo Gen2 Board. You can download the Image "here":https://sourceforge.net/projects/galileodebian/ . Before you can cross compile a kernel module you need some preparation. Check you linux distribution with *uname -a* and download the right kernel. First you need to configure and build the kernel on you local PC, see as follow. Read also the explanation from "LinuxPlayer":http://linuxplayer.org/2011/07/build-the-linux-kernel-for-other-host
+I'm use a Linux Debian distribution on my Intel Galileo Gen2 Board. You can download the Image `here <https://sourceforge.net/projects/galileodebian/>`_. Before you can cross compile a kernel module you need some preparation. Check you linux distribution with *uname -a* and download the right kernel. First you need to configure and build the kernel on you local PC, see as follow. Read also the explanation from `LinuxPlayer 
+<http://linuxplayer.org/2011/07/build-the-linux-kernel-for-other-host>`_. 
 
 
 Configuration
