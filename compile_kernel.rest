@@ -1,4 +1,4 @@
-Compile Kernel Module for Intel Quark X1000 (SoC Galileo Board)
+Compile Kernel Module for Intel Quark X1000 (SoC Galileo Gen2 Board)
 ===============================================================
 
 Preparation
