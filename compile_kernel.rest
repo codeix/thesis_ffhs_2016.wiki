@@ -56,7 +56,7 @@ alias make="make ARCH=x86"
 
 Adjust Makefile
 ---------------
-instad of the following command:
+instad of the following path:
 
 */lib/modules/$(shell uname -r)/build*
 
