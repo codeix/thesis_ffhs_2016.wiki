@@ -1,5 +1,5 @@
-Remote over Serial connection
-=============================
+Remote over an Serial connection
+================================
 
 Connect a 4Pin serial connector to a Intel Galileo Gen2 Board
 
