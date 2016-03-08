@@ -44,7 +44,7 @@ alias make="make ARCH=x86"
 
 .. code:: bash
 
-  kversion=$(make -s kernelrelease)
+  kversion=$(make ARCH=x86 -s kernelrelease)
   mkdir $HOME/$kversion
 
   make ARCH=x86 clean
