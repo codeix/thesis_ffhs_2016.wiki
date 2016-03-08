@@ -15,7 +15,7 @@ Configuration
 
   cd <kernel directory you downloaded>
 
-  make ARCH=x86 i386_defconf
+  make ARCH=x86 i386_defconfig
   make ARCH=x86 nconfig
 
 Go to "Processor type and features" then:
