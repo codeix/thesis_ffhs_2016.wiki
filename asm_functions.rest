@@ -17,8 +17,11 @@ main.c
 
 
 %edi - Holds the index of the data item being examined
+
 %ecx - size of the array
+
 %eax - pointer to first item in array
+
 %edx - used for scratch space
 
 asm.S
