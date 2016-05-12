@@ -2,14 +2,13 @@ Compile Kernel Module for Raspberry PI 2
 ========================================
 
 
-Install required tool
----------------------
+Install required tools
+----------------------
 
 .. code:: bash
-
+    cd <thesis src directory>/linux
     git clone --depth=1 https://github.com/raspberrypi/tools
-    export PATH="$(pwd)/tools/arm-bcm2708/gcc-linaro-arm-linux-gnueabihf-raspbian:$PATH"
-    export PATH="$(pwd)/tools/arm-bcm2708/gcc-linaro-arm-linux-gnueabihf-raspbian/bin:$PATH"
+    export RASP_TOOLS="$(pwd)/tools/"
 
 
 Build
@@ -17,34 +16,13 @@ Build
 
 .. code:: bash
 
-    cd linux
+    unzip linux-rpi-3.18.y.zip
+    cd linux-rpi-3.18.y 
+    ssh pi@raspberry "zcat /proc/config" > .config
     KERNEL=kernel
-    make ARCH=arm bcmrpi_defconfig
-    make ARCH=arm -j 8 CROSS_COMPILE=arm-linux-gnueabihf- bcmrpi_defconfig modules
-
-
-Create header files
--------------------
-
-.. code:: bash
-
-  wget http://linuxplayer.googlecode.com/git/scripts/install-kernel-dev.sh
-
-Modify the install-kernel-dev.sh as following and this line at begin:
-
-alias make="make ARCH=arm"
-
-**this is important otherwise the script will delete the whole build directory**
-
-.. code:: bash
-
-  kversion=$(make ARCH=arm -s kernelrelease)
-  mkdir $HOME/$kversion
-
-  make ARCH=arm  INSTALL_MOD_PATH=$HOME/$kversion modules_install
-  export INSTALL_PATH=$HOME/$kversion
-  sh install-kernel-dev.sh
-
+    make -j 8 ARCH=arm CROSS_COMPILE=$RASP_TOOLS/arm-bcm2708/arm-bcm2708-linux-gnueabi/bin/arm-bcm2708-linux-gnueabi- oldconfig
+    make -j 8 ARCH=arm CROSS_COMPILE=$RASP_TOOLS/arm-bcm2708/arm-bcm2708-linux-gnueabi/bin/arm-bcm2708-linux-gnueabi-
+    make -j 8 ARCH=arm CROSS_COMPILE=$RASP_TOOLS/arm-bcm2708/arm-bcm2708-linux-gnueabi/bin/arm-bcm2708-linux-gnueabi- modules
 
 
 Links
