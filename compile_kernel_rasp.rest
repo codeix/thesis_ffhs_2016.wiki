@@ -1,0 +1,55 @@
+Compile Kernel Module for Raspberry PI 2
+========================================
+
+
+Install required tool
+---------------------
+
+.. code:: bash
+
+    git clone --depth=1 https://github.com/raspberrypi/tools
+    export PATH="$(pwd)/tools/arm-bcm2708/gcc-linaro-arm-linux-gnueabihf-raspbian:$PATH"
+    export PATH="$(pwd)/tools/arm-bcm2708/gcc-linaro-arm-linux-gnueabihf-raspbian/bin:$PATH"
+
+
+Build
+-----
+
+.. code:: bash
+
+    cd linux
+    KERNEL=kernel
+    make ARCH=arm bcmrpi_defconfig
+    make ARCH=arm -j 8 CROSS_COMPILE=arm-linux-gnueabihf- bcmrpi_defconfig modules
+
+
+Create header files
+-------------------
+
+.. code:: bash
+
+  wget http://linuxplayer.googlecode.com/git/scripts/install-kernel-dev.sh
+
+Modify the install-kernel-dev.sh as following and this line at begin:
+
+alias make="make ARCH=arm"
+
+**this is important otherwise the script will delete the whole build directory**
+
+.. code:: bash
+
+  kversion=$(make ARCH=arm -s kernelrelease)
+  mkdir $HOME/$kversion
+
+  make ARCH=arm  INSTALL_MOD_PATH=$HOME/$kversion modules_install
+  export INSTALL_PATH=$HOME/$kversion
+  sh install-kernel-dev.sh
+
+
+
+Links
+-----
+
+- https://www.raspberrypi.org/documentation/linux/kernel/building.md
+- https://github.com/raspberrypi/linux/tree/rpi-4.1.y
+- https://www.grendelman.net/wp/cross-compiling-kernel-modules-for-raspbian/
