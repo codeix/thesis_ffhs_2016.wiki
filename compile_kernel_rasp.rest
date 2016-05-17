@@ -6,6 +6,7 @@ Install required tools
 ----------------------
 
 .. code:: bash
+
     cd <thesis src directory>/linux
     git clone --depth=1 https://github.com/raspberrypi/tools
     export RASP_TOOLS="$(pwd)/tools/"
